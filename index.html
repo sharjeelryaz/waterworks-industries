@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waterworks Industries | Aquatic Management, Design & Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --deep: #021f2e;
+    --ocean: #04435e;
+    --teal: #0a7b8c;
+    --aqua: #16b8c4;
+    --foam: #a8e6ef;
+    --mist: #e0f6f9;
+    --white: #f8fdfe;
+    --sand: #f0ede6;
+    --gold: #c89a3e;
+    --text: #021f2e;
+    --text-light: #3d6172;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(2, 31, 46, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(22, 184, 196, 0.15);
+    transition: all 0.3s;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--aqua); }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-size: 0.88rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(248,253,254,0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--aqua); }
+
+  .nav-cta {
+    background: var(--aqua);
+    color: var(--deep) !important;
+    font-weight: 500 !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 50px;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--foam) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center;
+    overflow: hidden;
+    padding-bottom: 100px;
+  }
+
+  .hero-canvas {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #021f2e 0%, #04435e 45%, #0a7b8c 100%);
+  }
+
+  /* animated water rings */
+  .water-rings {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(22, 184, 196, 0.15);
+    animation: ripple 8s ease-out infinite;
+  }
+  .ring:nth-child(1) { width: 600px; height: 600px; bottom: -150px; right: -100px; animation-delay: 0s; }
+  .ring:nth-child(2) { width: 900px; height: 900px; bottom: -300px; right: -250px; animation-delay: 1.5s; }
+  .ring:nth-child(3) { width: 1200px; height: 1200px; bottom: -500px; right: -400px; animation-delay: 3s; }
+  .ring:nth-child(4) { width: 400px; height: 400px; top: 50px; left: -100px; animation-delay: 2s; }
+
+  @keyframes ripple {
+    0% { opacity: 0.6; transform: scale(0.95); }
+    50% { opacity: 0.2; transform: scale(1.02); }
+    100% { opacity: 0.6; transform: scale(0.95); }
+  }
+
+  /* wave SVG at bottom of hero */
+  .hero-wave {
+    position: absolute; bottom: -2px; left: 0; right: 0;
+    height: 100px;
+    width: 100%;
+  }
+
+  /* flowing particles */
+  .particles { position: absolute; inset: 0; pointer-events: none; }
+  .particle {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: var(--aqua);
+    border-radius: 50%;
+    opacity: 0;
+    animation: float-up 10s ease-in infinite;
+  }
+  @keyframes float-up {
+    0% { opacity: 0; transform: translateY(0) scale(0); }
+    10% { opacity: 0.8; transform: translateY(-20px) scale(1); }
+    90% { opacity: 0.3; transform: translateY(-200px) scale(0.5); }
+    100% { opacity: 0; transform: translateY(-250px) scale(0); }
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto; padding: 0 4rem;
+    padding-top: 7rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aqua);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--aqua);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--aqua);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: rgba(248,253,254,0.7);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--aqua);
+    color: var(--deep);
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--foam); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid rgba(22,184,196,0.4);
+    color: var(--white);
+    font-weight: 400;
+    font-size: 0.9rem;
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--aqua); background: rgba(22,184,196,0.08); }
+
+  /* ── STATS BAR (below hero wave) ── */
+  .stats-bar {
+    background: var(--ocean);
+    padding: 3rem 4rem;
+    border-bottom: 1px solid rgba(22,184,196,0.15);
+  }
+  .stats-bar-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; gap: 0; justify-content: space-between;
+  }
+  .stat-block {
+    flex: 1;
+    text-align: center;
+    padding: 0 2rem;
+    border-right: 1px solid rgba(22,184,196,0.15);
+  }
+  .stat-block:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--aqua);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(248,253,254,0.5);
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--mist);
+    color: var(--text);
+    padding: 7rem 4rem;
+  }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+  }
+  .section-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--teal); }
+
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+  .section-h2 em { font-style: italic; color: var(--teal); }
+
+  .about-body {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 1.2rem;
+  }
+
+  .license-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+  }
+  .license-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    border-left: 3px solid var(--teal);
+  }
+  .license-card h4 {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.5rem;
+  }
+  .license-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+
+  /* big decorative number */
+  .about-visual {
+    position: relative;
+  }
+  .about-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    font-weight: 900;
+    color: rgba(10,123,140,0.08);
+    line-height: 1;
+    position: absolute; top: -2rem; right: -1rem;
+    user-select: none;
+  }
+  .about-cards {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .a-card {
+    background: var(--deep);
+    border-radius: 16px;
+    padding: 2rem;
+    color: var(--white);
+  }
+  .a-card:nth-child(2) { background: var(--teal); margin-top: 2rem; }
+  .a-card:nth-child(3) { background: var(--ocean); margin-top: -2rem; }
+  .a-card:nth-child(4) { background: var(--aqua); color: var(--deep); }
+  .a-card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .a-card-label { font-size: 0.82rem; opacity: 0.75; }
+
+  /* ── SERVICES ── */
+  .services {
+    background: var(--deep);
+    padding: 7rem 4rem;
+  }
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .services-header .section-tag { margin-bottom: 0.8rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(22,184,196,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .service-item {
+    background: rgba(4,67,94,0.5);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s, transform 0.2s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-item::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--aqua);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .service-item:hover { background: rgba(4,67,94,0.9); }
+  .service-item:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+  .service-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .service-item p {
+    font-size: 0.88rem;
+    color: rgba(248,253,254,0.55);
+    line-height: 1.65;
+  }
+
+  /* ── MAINTENANCE ── */
+  .maintenance {
+    background: var(--ocean);
+    padding: 7rem 4rem;
+  }
+  .maintenance-inner { max-width: 1200px; margin: 0 auto; }
+
+  .maint-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+    margin-top: 3rem;
+  }
+  .maint-item {
+    background: rgba(2,31,46,0.4);
+    border: 1px solid rgba(22,184,196,0.15);
+    border-radius: 14px;
+    padding: 1.8rem 2rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .maint-item:hover {
+    border-color: rgba(22,184,196,0.5);
+    background: rgba(2,31,46,0.6);
+  }
+  .maint-dot {
+    width: 8px; height: 8px; min-width: 8px;
+    border-radius: 50%;
+    background: var(--aqua);
+    margin-top: 0.45rem;
+  }
+  .maint-item h4 { font-size: 1rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .maint-item p { font-size: 0.84rem; color: rgba(248,253,254,0.55); line-height: 1.55; }
+
+  /* ── HABITAT ── */
+  .habitat {
+    background: var(--mist);
+    padding: 7rem 4rem;
+    color: var(--text);
+  }
+  .habitat-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 5fr 4fr; gap: 5rem; align-items: center;
+  }
+  .habitat-visual {
+    position: relative; height: 420px;
+  }
+  .hab-blob {
+    position: absolute;
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    transition: all 3s ease-in-out;
+    animation: morph 8s ease-in-out infinite;
+  }
+  .hab-blob-1 {
+    width: 320px; height: 320px;
+    background: var(--ocean);
+    top: 0; left: 0;
+    animation-delay: 0s;
+  }
+  .hab-blob-2 {
+    width: 240px; height: 240px;
+    background: var(--aqua);
+    bottom: 0; right: 0;
+    animation-delay: 2s;
+    opacity: 0.7;
+  }
+  @keyframes morph {
+    0%, 100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+    25% { border-radius: 30% 70% 30% 70% / 30% 30% 70% 70%; }
+    50% { border-radius: 70% 30% 40% 60% / 60% 40% 60% 40%; }
+    75% { border-radius: 40% 60% 60% 40% / 70% 30% 70% 30%; }
+  }
+  .hab-overlay {
+    position: absolute; top: 50%; left: 50%; transform: translate(-40%, -50%);
+    background: var(--deep);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    color: var(--white);
+    z-index: 2;
+    min-width: 240px;
+  }
+  .hab-overlay h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+  }
+  .hab-overlay p { font-size: 0.85rem; opacity: 0.7; line-height: 1.6; }
+
+  /* ── CLIENTS ── */
+  .clients {
+    background: var(--deep);
+    padding: 5rem 4rem;
+    border-top: 1px solid rgba(22,184,196,0.1);
+  }
+  .clients-inner { max-width: 1200px; margin: 0 auto; }
+  .clients-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(248,253,254,0.35);
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .clients-scroll {
+    display: flex; flex-wrap: wrap;
+    gap: 1rem; justify-content: center;
+  }
+  .client-tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(22,184,196,0.12);
+    border-radius: 50px;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.82rem;
+    color: rgba(248,253,254,0.45);
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .client-tag:hover { color: var(--aqua); border-color: rgba(22,184,196,0.35); }
+
+  /* ── LOCATIONS ── */
+  .locations {
+    background: var(--ocean);
+    padding: 5rem 4rem;
+  }
+  .locations-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 2rem;
+  }
+  .loc-offices {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .loc-pill {
+    background: rgba(2,31,46,0.5);
+    border: 1px solid rgba(22,184,196,0.2);
+    border-radius: 50px;
+    padding: 0.6rem 1.3rem;
+    font-size: 0.85rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .loc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--deep);
+    padding: 8rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .contact::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(10,123,140,0.25) 0%, transparent 70%);
+    right: -200px; top: -100px;
+    pointer-events: none;
+  }
+  .contact-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+  }
+  .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .contact h2 em { font-style: italic; color: var(--aqua); }
+  .contact-detail {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .contact-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    border-radius: 50%;
+    background: rgba(22,184,196,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .contact-detail h5 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--aqua);
+    margin-bottom: 0.2rem;
+  }
+  .contact-detail p { font-size: 0.95rem; color: rgba(248,253,254,0.75); }
+
+  .contact-form { position: relative; z-index: 1; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(248,253,254,0.5);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(22,184,196,0.2);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--aqua);
+    background: rgba(255,255,255,0.09);
+  }
+  .form-group select option { background: var(--deep); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--aqua);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 0.5rem;
+  }
+  .submit-btn:hover { background: var(--foam); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #010e14;
+    padding: 4rem 4rem 2rem;
+    border-top: 1px solid rgba(22,184,196,0.08);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 2rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .footer-logo span { color: var(--aqua); }
+  .footer-tagline { font-size: 0.88rem; color: rgba(248,253,254,0.4); line-height: 1.7; max-width: 240px; }
+  .footer-col h5 {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(248,253,254,0.35);
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul a {
+    font-size: 0.88rem;
+    color: rgba(248,253,254,0.55);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul a:hover { color: var(--aqua); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem; color: rgba(248,253,254,0.25);
+  }
+  .social-links { display: flex; gap: 1rem; }
+  .social-links a {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(248,253,254,0.5);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .social-links a:hover { background: rgba(22,184,196,0.15); color: var(--aqua); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Water<span>works</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#maintenance">Maintenance</a></li>
+    <li><a href="#habitat">Habitat</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-canvas"></div>
+  <div class="water-rings">
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+    <div class="ring"></div>
+  </div>
+
+  <!-- particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Established 1978 · Northern California's Premier Aquatic Firm</div>
+    <h1>We Shape<br><em>Living</em><br>Water.</h1>
+    <p class="hero-sub">Full-service aquatic management, design, repair and construction for lakes, ponds, pools, fountains and lagoons across the western United States.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request Free Assessment ↗</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+  </div>
+
+  <svg class="hero-wave" viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z" fill="#04435e"/>
+  </svg>
+</section>
+
+<!-- STATS BAR -->
+<section class="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stat-block">
+      <span class="stat-num">46+</span>
+      <span class="stat-label">Years in Operation</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num">5</span>
+      <span class="stat-label">California Offices</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num">3</span>
+      <span class="stat-label">States Licensed</span>
+    </div>
+    <div class="stat-block">
+      <span class="stat-num">100s</span>
+      <span class="stat-label">Projects Completed</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-strip" id="about">
+  <div class="about-inner">
+    <div class="fade-up">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-h2">One of the <em>largest</em> aquatic management firms nationwide.</h2>
+      <p class="about-body">Waterworks Industries, Inc. was first established in 1978 as the Waterworks Company and has grown into a full-service aquatic management, design, repair, and construction enterprise. We specialize in swimming pools, spas, lakes, ponds, fountains and lagoons.</p>
+      <p class="about-body">We attribute our growth and success to our experienced team and our ability to get the job done right — the first time. Our large project portfolio caters to a diverse array of clients including planned communities, multifamily residential associations, aquatic centers, water parks, high schools, colleges, healthcare facilities, hotels, resorts, federal and state waterways, and golf courses.</p>
+      <p class="about-body" style="margin-bottom: 1.8rem;">We remain current with changing laws and regulations by working directly with the EPA, Department of Fish and Game, Department of Foods and Agriculture, Regional Water Control Boards, U.S. Army Corps of Engineers, and CA Department of Health.</p>
+
+      <div class="license-grid">
+        <div class="license-card">
+          <h4>California · Lic #678182</h4>
+          <p>A General Engineering · B General Building · C-53 Swimming Pools · C-36 Plumbing · C-27 Landscaping · C-61/D-21 Pump Service</p>
+        </div>
+        <div class="license-card">
+          <h4>Nevada · Lic #0072747</h4>
+          <p>B2 General Building · A10 Swimming Pools · A22 Waterfalls, Ponds &amp; Fountains</p>
+        </div>
+        <div class="license-card">
+          <h4>Utah · Lic #7792651-5501</h4>
+          <p>B100 General Building · S380 Swimming Pools</p>
+        </div>
+        <div class="license-card">
+          <h4>Union Signatory</h4>
+          <p>U.A. Local 355 Underground Utility / Landscape Plumbers &amp; Pipefitters · U.A. Local 38 Plumbers &amp; Pipefitters</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual fade-up">
+      <div class="about-year">1978</div>
+      <div class="about-cards">
+        <div class="a-card">
+          <div class="a-card-num">46+</div>
+          <div class="a-card-label">Years Serving the West</div>
+        </div>
+        <div class="a-card">
+          <div class="a-card-num">CA · NV · UT</div>
+          <div class="a-card-label">Licensed States</div>
+        </div>
+        <div class="a-card">
+          <div class="a-card-num">5</div>
+          <div class="a-card-label">Office Locations</div>
+        </div>
+        <div class="a-card">
+          <div class="a-card-num">EPA</div>
+          <div class="a-card-label">Regulatory Compliant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-header fade-up">
+      <div>
+        <div class="section-tag" style="color:var(--aqua);">What We Build</div>
+        <h2 class="section-h2" style="color:var(--white); margin-bottom:0;">Construction<br><em style="color:var(--aqua);">&amp; Design</em></h2>
+      </div>
+      <p style="max-width:320px; color:rgba(248,253,254,0.55); font-size:0.95rem; line-height:1.7;">We meet the requirements of governments, industries, developers, and homeowners — professionally and on time.</p>
+    </div>
+
+    <div class="services-grid fade-up">
+      <div class="service-item">
+        <span class="service-icon">🏊</span>
+        <h3>Swimming Pool Construction</h3>
+        <p>Commercial and residential pools engineered to the highest California standards. From competition pools to resort infinity edges.</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">⛲</span>
+        <h3>Fountains &amp; Water Features</h3>
+        <p>Bespoke decorative fountains, cascades, and interactive water features designed for public spaces, hotels, and corporate campuses.</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">🌊</span>
+        <h3>Lakes, Ponds &amp; Lagoons</h3>
+        <p>Natural and engineered water body construction — from community lakes to retention ponds and decorative lagoons.</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">⚙️</span>
+        <h3>Design &amp; Engineering</h3>
+        <p>In-house engineering capabilities covering hydraulic design, structural engineering, and environmental compliance planning.</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">🔧</span>
+        <h3>Aquatic System Repair</h3>
+        <p>Full-spectrum repair and upgrade services for aging aquatic infrastructure — pumps, filtration, aeration, and structural work.</p>
+      </div>
+      <div class="service-item">
+        <span class="service-icon">💧</span>
+        <h3>Dredging &amp; Dewatering</h3>
+        <p>Mechanical dredging and dewatering solutions for sediment removal, channel restoration, and water body rehabilitation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAINTENANCE -->
+<section class="maintenance" id="maintenance">
+  <div class="maintenance-inner">
+    <div class="fade-up">
+      <div class="section-tag" style="color:var(--foam);">Ongoing Care</div>
+      <h2 class="section-h2" style="color:var(--white);">Maintenance<br><em style="color:var(--aqua);">Services</em></h2>
+      <p style="color:rgba(248,253,254,0.6); max-width:560px; line-height:1.75; margin-top:1rem;">Healthy water doesn't happen by accident. Our comprehensive maintenance programs keep your aquatic assets performing beautifully year-round.</p>
+    </div>
+
+    <div class="maint-grid fade-up">
+      <div class="maint-item">
+        <div class="maint-dot"></div>
+        <div>
+          <h4>Aeration &amp; Water Features</h4>
+          <p>Installation and servicing of aeration systems, fountains, and decorative water features to ensure optimal oxygen levels and aesthetics.</p>
+        </div>
+      </div>
+      <div class="maint-item">
+        <div class="maint-dot"></div>
+        <div>
+          <h4>Algae Control &amp; Nutrient Reduction</h4>
+          <p>Science-based algae treatment and nutrient management programs that restore water clarity without harming aquatic ecosystems.</p>
+        </div>
+      </div>
+      <div class="maint-item">
+        <div class="maint-dot"></div>
+        <div>
+          <h4>Aquatic Weed Control</h4>
+          <p>Targeted herbicide applications, mechanical removal, and biological controls for all common and invasive aquatic weed species.</p>
+        </div>
+      </div>
+      <div class="maint-item">
+        <div class="maint-dot"></div>
+        <div>
+          <h4>Azolla, Duckweed &amp; Watermeal Control</h4>
+          <p>Specialized treatment programs for these fast-spreading surface-covering plants that can choke water bodies within days.</p>
+        </div>
+      </div>
+      <div class="maint-item">
+        <div class="maint-dot"></div>
+        <div>
+          <h4>Bathymetric &amp; Vegetation Mapping</h4>
+          <p>GPS-based bathymetric surveys and aquatic vegetation mapping to give you a precise picture of your water body's health.</p>
+        </div>
+      </div>
+      <div class="maint-item">
+        <div class="maint-dot"></div>
+        <div>
+          <h4>Mechanical Vegetation Harvesting</h4>
+          <p>Mechanical harvesters remove bulk aquatic vegetation quickly and efficiently without chemical use — ideal for sensitive habitats.</p>
+        </div>
+      </div>
+      <div class="maint-item">
+        <div class="maint-dot"></div>
+        <div>
+          <h4>Lake &amp; Pond Management Plans</h4>
+          <p>Customized annual management plans with scheduled treatments, monitoring, and reports — so you're never caught off guard.</p>
+        </div>
+      </div>
+      <div class="maint-item">
+        <div class="maint-dot"></div>
+        <div>
+          <h4>Water Feature &amp; Fountain Maintenance</h4>
+          <p>Scheduled servicing, chemical balancing, and mechanical upkeep for ornamental fountains and interactive water features.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HABITAT -->
+<section class="habitat" id="habitat">
+  <div class="habitat-inner">
+    <div class="habitat-visual fade-up">
+      <div class="hab-blob hab-blob-1"></div>
+      <div class="hab-blob hab-blob-2"></div>
+      <div class="hab-overlay">
+        <h3>Habitat Restoration</h3>
+        <p>Working with nature to restore riparian corridors, wetlands, and aquatic ecosystems to their natural vitality.</p>
+      </div>
+    </div>
+
+    <div class="fade-up">
+      <div class="section-tag">Environmental Stewardship</div>
+      <h2 class="section-h2">Restoring<br><em>Nature's</em><br>Balance</h2>
+      <p class="about-body">Waterworks Industries brings deep expertise in wetland restoration, riparian habitat enhancement, and biological filtration. We work in partnership with the EPA, U.S. Army Corps of Engineers, and California Resource Agencies to ensure every project respects and enhances the natural environment.</p>
+      <p class="about-body">Our habitat restoration services include invasive species management, native plant revegetation, bank stabilization, and environmental monitoring — giving restored systems the best chance of long-term success.</p>
+      <a href="#contact" class="btn-primary" style="display:inline-flex; margin-top:2rem;">Start a Habitat Project ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS WE SERVE -->
+<section class="clients">
+  <div class="clients-inner">
+    <div class="clients-label">Client Types We Serve</div>
+    <div class="clients-scroll">
+      <span class="client-tag">Planned Communities</span>
+      <span class="client-tag">Multifamily Residential</span>
+      <span class="client-tag">Aquatic Centers</span>
+      <span class="client-tag">Water Parks</span>
+      <span class="client-tag">Community Centers</span>
+      <span class="client-tag">High Schools</span>
+      <span class="client-tag">Colleges &amp; Universities</span>
+      <span class="client-tag">Healthcare Facilities</span>
+      <span class="client-tag">Fitness Centers</span>
+      <span class="client-tag">Hotels &amp; Resorts</span>
+      <span class="client-tag">Federal Waterways</span>
+      <span class="client-tag">State Waterways</span>
+      <span class="client-tag">Business &amp; Industrial Parks</span>
+      <span class="client-tag">Corporate Headquarters</span>
+      <span class="client-tag">Public Facilities</span>
+      <span class="client-tag">Airports</span>
+      <span class="client-tag">Golf Courses</span>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locations">
+  <div class="locations-inner">
+    <div>
+      <div class="section-tag" style="color:var(--foam);">Our Offices</div>
+      <h3 style="font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--white);">Serving California<br>and the West</h3>
+    </div>
+    <div class="loc-offices">
+      <div class="loc-pill"><div class="loc-dot"></div>Windsor, CA (HQ)</div>
+      <div class="loc-pill"><div class="loc-dot"></div>Roseville, CA</div>
+      <div class="loc-pill"><div class="loc-dot"></div>San Diego, CA</div>
+      <div class="loc-pill"><div class="loc-dot"></div>Foster City, CA</div>
+      <div class="loc-pill"><div class="loc-dot"></div>Martinez, CA</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="fade-up">
+      <div class="section-tag" style="color:var(--aqua);">Get In Touch</div>
+      <h2>Let's <em>build</em><br>beautiful water.</h2>
+      <p style="color:rgba(248,253,254,0.6); line-height:1.75; margin-bottom:2.5rem; max-width:420px;">Whether you're planning a new water feature, managing an existing system, or restoring a natural habitat — we're ready to help.</p>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h5>Phone</h5>
+          <p>(707) 837-7900</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📠</div>
+        <div>
+          <h5>Fax</h5>
+          <p>(707) 837-7997</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h5>Headquarters</h5>
+          <p>930 Shiloh Rd, Bldg 38, Suite D<br>Windsor, CA 95492</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-up">
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service…</option>
+            <option>Swimming Pool Construction</option>
+            <option>Fountain / Water Feature</option>
+            <option>Lake or Pond Management</option>
+            <option>Algae / Weed Control</option>
+            <option>Dredging &amp; Dewatering</option>
+            <option>Habitat Restoration</option>
+            <option>Aquatic System Repair</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Us About Your Project</label>
+          <textarea placeholder="Describe your project, site, and timeline…"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Water<span>works</span> Industries</div>
+        <p class="footer-tagline">Full-service aquatic management, design, repair, and construction since 1978.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Construction</a></li>
+          <li><a href="#maintenance">Maintenance</a></li>
+          <li><a href="#habitat">Habitat Restoration</a></li>
+          <li><a href="#services">Design &amp; Engineering</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Maintenance</h5>
+        <ul>
+          <li><a href="#">Algae Control</a></li>
+          <li><a href="#">Weed Control</a></li>
+          <li><a href="#">Aeration Systems</a></li>
+          <li><a href="#">Dredging</a></li>
+          <li><a href="#">Vegetation Mapping</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#">Galleries</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Waterworks Industries, Inc. All rights reserved. · Windsor, CA 95492</span>
+      <div class="social-links">
+        <a href="http://www.facebook.com/WaterworksIndustriesInc" title="Facebook">f</a>
+        <a href="https://twitter.com/WaterworksIndus" title="Twitter">𝕏</a>
+        <a href="http://www.youtube.com/user/WaterworksIndus" title="YouTube">▶</a>
+        <a href="http://www.linkedin.com/company/waterworks-industries-inc-" title="LinkedIn">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = Math.random() * 30 + '%';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.animationDuration = (8 + Math.random() * 8) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+    container.appendChild(p);
+  }
+
+  // Scroll fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.padding = window.scrollY > 60 ? '0.8rem 4rem' : '1.2rem 4rem';
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#0a7b8c';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
